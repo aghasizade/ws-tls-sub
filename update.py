@@ -37,7 +37,7 @@ def test(item):
 with concurrent.futures.ThreadPoolExecutor(8) as ex:
  res=[r for r in ex.map(test,enumerate(cfgs)) if r]
 res.sort(reverse=True)
-out=[l for speed,l in res[:20]]
+out=[l.split('#')[0]+'#'+urllib.parse.quote(f'🇺🇸 تمام کاربردی {i+1}') for i,(speed,l) in enumerate(res[:20])]
 print('US working',len(res),'kept',len(out))
 if out:
  open('sub.txt','w').write(base64.b64encode(('\n'.join(out)).encode()).decode())

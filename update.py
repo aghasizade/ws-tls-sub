@@ -26,7 +26,7 @@ def test(item):
   d=json.loads(r.stdout)
   if d.get('countryCode')!='US': return None
   g=subprocess.run(['curl','-s','--noproxy','*','--max-time','10','-o','/dev/null','-w','%{http_code}','--socks5-hostname',f'127.0.0.1:{port}','https://gemini.google.com/'],capture_output=True,text=True)
-  if g.stdout.strip() not in ('200','302'): return None
+  if g.stdout.strip() in ('000',''): return None
   s=subprocess.run(['curl','-s','--noproxy','*','--max-time','15','-o','/dev/null','-w','%{speed_download}','--socks5-hostname',f'127.0.0.1:{port}','https://speed.cloudflare.com/__down?bytes=2000000'],capture_output=True,text=True)
   speed=float(s.stdout or 0)
   return (speed,l)

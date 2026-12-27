@@ -21,10 +21,10 @@ def test(item):
  p=subprocess.Popen(['./xray','run','-c',f'/tmp/c{i}.json'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  try:
   time.sleep(0.8)
-  r=subprocess.run(['curl','-s','--noproxy','*','--max-time','10','--socks5-hostname',f'127.0.0.1:{port}','https://ipapi.co/json/'],capture_output=True,text=True)
+  r=subprocess.run(['curl','-s','--noproxy','*','--max-time','10','--socks5-hostname',f'127.0.0.1:{port}','http://ip-api.com/json/'],capture_output=True,text=True)
   if r.returncode or not r.stdout: return None
   d=json.loads(r.stdout)
-  if d.get('country_code')!='US': return None
+  if d.get('countryCode')!='US': return None
   t=time.time()
   s=subprocess.run(['curl','-s','--noproxy','*','--max-time','15','-o','/dev/null','-w','%{speed_download}','--socks5-hostname',f'127.0.0.1:{port}','https://speed.cloudflare.com/__down?bytes=2000000'],capture_output=True,text=True)
   speed=float(s.stdout or 0)
@@ -33,7 +33,7 @@ def test(item):
   return None
  finally:
   p.kill()
-with concurrent.futures.ThreadPoolExecutor(20) as ex:
+with concurrent.futures.ThreadPoolExecutor(8) as ex:
  res=[r for r in ex.map(test,enumerate(cfgs)) if r]
 res.sort(reverse=True)
 out=[l for speed,l in res[:20]]

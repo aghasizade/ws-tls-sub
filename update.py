@@ -3,8 +3,12 @@ if not os.path.exists('./xray'):
  urllib.request.urlretrieve('https://github.com/XTLS/Xray-core/releases/download/v24.12.18/Xray-linux-64.zip','xray.zip')
  zipfile.ZipFile('xray.zip').extract('xray')
  os.chmod('xray',0o755)
-url='https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/iran-verified.txt'
-lines=urllib.request.urlopen(url,timeout=60).read().decode().splitlines()
+urls=['https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs','https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/US.txt','https://raw.githubusercontent.com/chaishpish/free_server_v2ray/main/@TFMTProto']
+lines=[]
+for url in urls:
+ try: lines+=urllib.request.urlopen(url,timeout=60).read().decode().splitlines()
+ except Exception: pass
+lines=list(dict.fromkeys(lines))
 cfgs=[]
 for l in lines:
  u=urllib.parse.urlparse(l); q={k:v[0] for k,v in urllib.parse.parse_qs(u.query).items()}

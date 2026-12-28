@@ -27,6 +27,8 @@ def test(item):
   if d.get('countryCode')!='US': return None
   g=subprocess.run(['curl','-s','--noproxy','*','--max-time','10','-o','/dev/null','-w','%{http_code}','--socks5-hostname',f'127.0.0.1:{port}','https://gemini.google.com/'],capture_output=True,text=True)
   if g.stdout.strip() in ('000',''): return None
+  m=subprocess.run(['curl','-s','--noproxy','*','--max-time','10','-o','/dev/null','-w','%{http_code}','--socks5-hostname',f'127.0.0.1:{port}','https://muse.ai/'],capture_output=True,text=True)
+  if m.stdout.strip() in ('000','403','451'): return None
   s=subprocess.run(['curl','-s','--noproxy','*','--max-time','15','-o','/dev/null','-w','%{speed_download}','--socks5-hostname',f'127.0.0.1:{port}','https://speed.cloudflare.com/__down?bytes=2000000'],capture_output=True,text=True)
   speed=float(s.stdout or 0)
   return (speed,l)
@@ -41,7 +43,7 @@ out=[]
 for i,(speed,l) in enumerate(res[:20]):
  name=urllib.parse.unquote(l.split('#',1)[1]) if '#' in l else ''
  flag=name.split()[0] if name and ord(name[0])>127 else '🌐'
- out.append(l.split('#')[0]+'#'+urllib.parse.quote(f'{flag} تمام کاربردی {i+1}'))
+ out.append(l.split('#')[0]+'#'+urllib.parse.quote(f'{flag} تمام کاربردی {i+1} @tamamkarbordi'))
 print('US working',len(res),'kept',len(out))
 if out:
  open('sub.txt','w').write(base64.b64encode(('\n'.join(out)).encode()).decode())

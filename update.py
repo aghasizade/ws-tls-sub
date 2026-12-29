@@ -1,4 +1,4 @@
-import urllib.request,urllib.parse,base64,json,subprocess,time,concurrent.futures,os,zipfile,stat
+import urllib.request,urllib.parse,base64,json,subprocess,time,concurrent.futures,os,zipfile,stat,re,html
 if not os.path.exists('./xray'):
  urllib.request.urlretrieve('https://github.com/XTLS/Xray-core/releases/download/v24.12.18/Xray-linux-64.zip','xray.zip')
  zipfile.ZipFile('xray.zip').extract('xray')
@@ -8,6 +8,18 @@ lines=[]
 for url in urls:
  try: lines+=urllib.request.urlopen(url,timeout=60).read().decode().splitlines()
  except Exception: pass
+# Telegram channel @configraygan: latest ~100 posts (5 public preview pages)
+try:
+ url='https://t.me/s/configraygan'
+ for _ in range(5):
+  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+  page=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','ignore')
+  lines+=re.findall(r'vless://[^\s<"\']+',html.unescape(page))
+  ids=[int(x) for x in re.findall(r'data-post="configraygan/(\d+)"',page)]
+  if not ids: break
+  url=f'https://t.me/s/configraygan?before={min(ids)}'
+except Exception:
+ pass
 lines=list(dict.fromkeys(lines))
 cfgs=[]
 for l in lines:

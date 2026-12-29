@@ -55,7 +55,8 @@ res.sort(reverse=True)
 out=[]
 for i,(speed,l) in enumerate(res[:20]):
  name=urllib.parse.unquote(l.split('#',1)[1]) if '#' in l else ''
- flag=name.split()[0] if name and ord(name[0])>127 else '🌐'
+ m=re.match(r'([\U0001F1E6-\U0001F1FF]{2}|🌐)',name)
+ flag=m.group(1) if m else '🌐'
  out.append(l.split('#')[0]+'#'+urllib.parse.quote(f'{flag} تمام کاربردی {i+1} @tamamkarbordi'))
 print('US working',len(res),'kept',len(out))
 if out:

@@ -54,10 +54,7 @@ with concurrent.futures.ThreadPoolExecutor(8) as ex:
 res.sort(reverse=True)
 out=[]
 for i,(speed,l) in enumerate(res[:20]):
- name=urllib.parse.unquote(l.split('#',1)[1]) if '#' in l else ''
- m=re.match(r'([\U0001F1E6-\U0001F1FF]{2}|🌐)',name)
- flag=m.group(1) if m else '🌐'
- out.append(l.split('#')[0]+'#'+urllib.parse.quote(f'{flag} تمام کاربردی {i+1} @tamamkarbordi'))
+ out.append(l.split('#')[0]+'#'+urllib.parse.quote(f'TamamKarbordi-US-{i+1:02d} @tamamkarbordi'))
 print('US working',len(res),'kept',len(out))
 if out:
  open('sub.txt','w').write(base64.b64encode(('\n'.join(out)).encode()).decode())

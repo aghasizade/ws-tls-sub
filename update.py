@@ -3,13 +3,13 @@ if not os.path.exists('./xray'):
  urllib.request.urlretrieve('https://github.com/XTLS/Xray-core/releases/download/v24.12.18/Xray-linux-64.zip','xray.zip')
  zipfile.ZipFile('xray.zip').extract('xray')
  os.chmod('xray',0o755)
-urls=['https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs','https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/US.txt','https://raw.githubusercontent.com/chaishpish/free_server_v2ray/main/@TFMTProto']
+urls=['https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs','https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/splitted/by-country/US.txt','https://raw.githubusercontent.com/chaishpish/free_server_v2ray/main/@TFMTProto','https://raw.githubusercontent.com/patterniha/Free-Configs/main/configs.txt']
 lines=[]
 for url in urls:
  try: lines+=urllib.request.urlopen(url,timeout=60).read().decode().splitlines()
  except Exception: pass
 # Telegram channels: latest posts from public preview pages
-for channel,pages in [('configraygan',5),('ConfigX2ray',3),('meliproxyy',3),('oneclickvpnkeys',3),('SOSkeyNET',3)]:
+for channel,pages in [('configraygan',5),('ConfigX2ray',3),('meliproxyy',3),('oneclickvpnkeys',3),('SOSkeyNET',3),('patt_channel_x',3)]:
  try:
   url=f'https://t.me/s/{channel}'
   for _ in range(pages):
